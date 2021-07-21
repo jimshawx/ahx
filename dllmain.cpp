@@ -15,6 +15,28 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpReserved)
 	return TRUE;
 }
 
+int main(void)
+{
+	auto player = new AHXPlayer();
+	player->Init();
+	player->LoadSong((char *)("m0d_-_omc_meat_pie.ahx"));
+	player->InitSubsong(0);
+
+	for (int i = 0; i < 30; i++)
+		player->NextPosition();
+	
+	auto output = new AHXWaveOut();
+	output->Init();
+	output->Play(player);
+
+	output->StartBackgroundPlay();
+
+	for (;;)
+		Sleep(1000);
+	
+	return 0;
+}
+
 extern "C"
 {
 	__declspec(dllexport) AHXPlayer *__stdcall CreateAHXPlayer()

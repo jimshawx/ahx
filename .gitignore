@@ -6,3 +6,4 @@
 *.aps
 *.res
 
+/x64/DebugEXE
